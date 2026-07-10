@@ -26,10 +26,6 @@ export default function PaintBooth() {
   const exhaustOpacity = useTransform(smoothProgress, [0, 0.2, 1], [0, 1, 1]);
   const exhaustScale = useTransform(smoothProgress, [0, 1], [0.5, 2]);
 
-  // Grid fades in and moves to simulate road
-  const gridOpacity = useTransform(smoothProgress, [0, 0.2], [0, 1]);
-  const gridY = useTransform(smoothProgress, [0, 1], ['0%', '100%']);
-
   // Camera Shake (random x/y values as speed increases)
   // At progress 0, no shake. At progress 1, strong shake.
   const shakeOffset = useTransform(smoothProgress, [0, 1], [0, 5]);
@@ -38,15 +34,6 @@ export default function PaintBooth() {
     <section ref={containerRef} className={styles.container}>
       
       <div className={styles.carStage}>
-        {/* Warp Grid Floor */}
-        <motion.div 
-          className={styles.gridFloor}
-          style={{ 
-            opacity: gridOpacity,
-            backgroundPosition: useTransform(smoothProgress, [0, 1], ['0px 0px', '0px 2000px'])
-          }}
-        />
-
         {/* Car Display Area */}
         <motion.div 
           className={styles.carWrapper}
