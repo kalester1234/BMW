@@ -1,0 +1,232 @@
+.heroContainer {
+  position: relative;
+  height: 200vh; /* Reduced from 300vh to make the scroll faster */
+  width: 100%;
+  background-color: #f8f9fa; /* Light studio background */
+}
+
+/* 
+  Sticky wrapper keeps the layout fixed on screen 
+  while we scroll down the 200vh container
+*/
+.stickyWrapper {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh; /* Takes exactly one screen height */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Studio lighting effect for the background */
+.studioLighting {
+  position: absolute;
+  top: -50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80vw;
+  height: 80vw;
+  background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(240,242,245,0) 70%);
+  z-index: 1;
+}
+
+.floorShadow {
+  position: absolute;
+  bottom: 10%;
+  left: 0;
+  width: 100%;
+  height: 20vh;
+  background: linear-gradient(to top, rgba(0,0,0,0.05) 0%, transparent 100%);
+  z-index: 2;
+}
+
+/* The car itself */
+.carLayer {
+  position: absolute;
+  z-index: 5;
+  top: 65%; /* Positioned lower to sit directly behind the action buttons */
+  transform: translateY(-50%);
+  width: 60vw;
+  max-width: 1200px;
+  display: block;
+}
+
+.carLayer img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Left Glass Panel (Stage 1 Content) */
+.leftPanel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 6vw; /* Pushed further inside the browser */
+  border-right: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 10px 0 30px rgba(0,0,0,0.05);
+}
+
+.brandName {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: var(--spacing-xs);
+  line-height: 1.1;
+}
+
+.priceInfo {
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--text-main);
+  margin-bottom: var(--spacing-lg);
+}
+
+.description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-light);
+  margin-bottom: var(--spacing-lg);
+  max-width: 400px;
+}
+
+.featuresList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--spacing-xl) 0;
+}
+
+.featuresList li {
+  font-size: 0.875rem;
+  color: var(--text-main);
+  margin-bottom: 8px;
+  position: relative;
+  padding-left: 16px;
+}
+
+.featuresList li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--text-main);
+}
+
+.actions {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.btnOutline {
+  padding: 12px 24px;
+  border: 1px solid var(--text-main);
+  color: var(--text-main);
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: transparent;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.btnOutline:hover {
+  background: var(--text-main);
+  color: var(--white);
+}
+
+.btnSolid {
+  padding: 12px 24px;
+  background-color: #e50000;
+  color: var(--white);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background var(--transition-normal);
+}
+
+.btnSolid:hover {
+  background-color: #cc0000;
+}
+
+/* Right Panel (Stage 2 Content) */
+.rightPanel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 45%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 6vw; /* Pushed further inside the browser */
+  border-left: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+}
+
+.statsGrid {
+  display: flex;
+  gap: var(--spacing-xl);
+  border-top: 1px solid #ddd;
+  padding-top: var(--spacing-lg);
+}
+
+.statBox {
+  display: flex;
+  flex-direction: column;
+}
+
+.statValue {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 4px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .leftPanel, .rightPanel {
+    width: 100%;
+    height: auto;
+    min-height: 50vh;
+    bottom: 0;
+    top: auto;
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.5);
+    background: rgba(255, 255, 255, 0.7);
+    padding: var(--spacing-2xl) var(--spacing-xl);
+  }
+  .rightContentBox {
+    max-width: 100%;
+    border-left: none;
+    padding: 0;
+    background: transparent;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .carLayer {
+    top: 30%;
+  }
+}

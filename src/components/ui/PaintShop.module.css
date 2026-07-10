@@ -1,0 +1,84 @@
+.container {
+  position: relative;
+  height: 300vh;
+  width: 100%;
+  background-color: #111;
+  color: #fff;
+  border-top: 1px solid #333;
+}
+
+.stickyWrapper {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #222 0%, #050505 80%);
+}
+
+.carWrapper {
+  position: relative;
+  width: 80vw;
+  max-width: 1200px;
+}
+
+.carBase {
+  width: 100%;
+  height: auto;
+  display: block;
+  /* Darken slightly to let the color overlays pop on the silver paint */
+  filter: contrast(1.1) brightness(0.7); 
+}
+
+.colorLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: url('/bmw-car.png');
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-image: url('/bmw-car.png');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mix-blend-mode: overlay; /* Best for tinting silver objects */
+}
+
+/* Iconic BMW M Colors */
+.colorYellow { background-color: #d3c22b; }
+.colorGreen { background-color: #004b38; }
+.colorRed { background-color: #9b111e; }
+
+.uiOverlay {
+  position: absolute;
+  bottom: 10%;
+  left: 10%;
+  display: flex;
+  flex-direction: column;
+}
+
+.caption {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 8px;
+}
+
+.colorName {
+  font-size: 3rem;
+  font-weight: 300;
+  margin: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .colorName { font-size: 2rem; }
+  .uiOverlay { bottom: 5%; left: 5%; }
+}

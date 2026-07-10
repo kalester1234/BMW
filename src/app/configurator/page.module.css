@@ -1,0 +1,385 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.configLayout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 400px;
+  background-color: var(--white);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.sidebarHeader {
+  padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-lg) var(--spacing-lg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sidebarLabel {
+  font-size: 0.75rem;
+  color: var(--bmw-blue);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--spacing-xs);
+  display: block;
+}
+
+.sidebarTitle {
+  font-size: 2.5rem;
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: var(--spacing-xs);
+}
+
+.sidebarSubtitle {
+  font-size: 1rem;
+  color: var(--text-light);
+}
+
+.optionsSection {
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--spacing-md);
+}
+
+.sectionTitle {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.selectionLabel {
+  font-size: 0.875rem;
+  color: var(--text-light);
+}
+
+/* Color Boxes */
+.colorGrid {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.colorBox {
+  width: 60px;
+  height: 60px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.colorBox.active {
+  border-color: var(--bmw-blue);
+  padding: 2px;
+  background-clip: content-box;
+}
+
+/* Wheel Cards */
+.wheelCard {
+  border: 1px solid var(--border-color);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  background-color: var(--white);
+}
+
+.wheelCard.active {
+  border-color: var(--bmw-blue);
+  background-color: var(--light-bg);
+}
+
+.wheelIcon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-main);
+}
+
+.wheelInfo h4 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.wheelInfo p {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  text-transform: uppercase;
+}
+
+/* Upholstery */
+.upholsteryGrid {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.upholsteryItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+  cursor: pointer;
+}
+
+.upholsteryBox {
+  width: 80px;
+  height: 80px;
+  border: 1px solid var(--border-color);
+  transition: border-color var(--transition-normal);
+}
+
+.upholsteryItem:hover .upholsteryBox {
+  border-color: var(--text-main);
+}
+
+.upholsteryLabel {
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--text-main);
+}
+
+/* Preview Area */
+.previewArea {
+  flex: 1;
+  background-color: var(--light-bg);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.carImageContainer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  height: 70%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carImageContainer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* Stats */
+.statsOverlay {
+  position: absolute;
+  top: 50%;
+  right: 5%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.statCard {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--radius-sm);
+  width: 200px;
+}
+
+.statLabel {
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  color: var(--text-light);
+  letter-spacing: 0.05em;
+  margin-bottom: var(--spacing-xs);
+}
+
+.statValue {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* View Toggles */
+.viewToggles {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--spacing-sm);
+  background: var(--white);
+  padding: 4px;
+  border-radius: 30px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  z-index: 20;
+}
+
+.viewToggle {
+  padding: 10px 24px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.viewToggle.active {
+  background: var(--light-bg);
+}
+
+/* Sticky Footer */
+.footerBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  background-color: var(--white);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-lg);
+  z-index: 100;
+}
+
+.priceInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2xl);
+}
+
+.priceBlock {
+  display: flex;
+  flex-direction: column;
+}
+
+.priceLabel {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.priceValue {
+  font-size: 1.5rem;
+  font-weight: 600;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.priceValue span {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-light);
+}
+
+.secondaryPrice {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.footerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.saveBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.saveBtn:hover {
+  color: var(--text-main);
+}
+
+.orderBtn {
+  background-color: var(--black);
+  color: var(--white);
+  padding: 14px 48px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  transition: opacity var(--transition-normal);
+}
+
+.orderBtn:hover {
+  opacity: 0.8;
+}
+
+@media (max-width: 1024px) {
+  .configLayout {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    height: 40vh;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .previewArea {
+    height: 60vh;
+  }
+  .footerBar {
+    position: relative;
+    flex-direction: column;
+    height: auto;
+    padding: var(--spacing-lg);
+    gap: var(--spacing-lg);
+  }
+  .priceInfo {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .footerActions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .orderBtn {
+    flex: 1;
+    text-align: center;
+  }
+  .statsOverlay {
+    display: none;
+  }
+  .viewToggles {
+    bottom: var(--spacing-lg);
+  }
+}

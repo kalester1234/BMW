@@ -1,0 +1,93 @@
+.telemetryOverlay {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  z-index: 100;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gaugeBackground {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 4px solid #222;
+  background: rgba(10,10,10,0.9);
+  box-shadow: 0 0 20px rgba(0, 255, 204, 0.15), inset 0 0 20px rgba(0,0,0,1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.speedValue {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+  font-family: monospace;
+  margin-top: 20px;
+  text-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+.speedLabel {
+  font-size: 0.75rem;
+  color: #00ffcc;
+  letter-spacing: 0.2em;
+  margin-top: 4px;
+}
+
+.needleContainer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+}
+
+.needle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 45%;
+  background-color: #ff0055; /* Aggressive Redline */
+  transform-origin: bottom center;
+  box-shadow: 0 0 15px #ff0055;
+  border-radius: 2px;
+}
+
+.needleCenter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  background-color: #222;
+  border: 3px solid #555;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px rgba(0,0,0,0.8);
+}
+
+.ticks {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  border-radius: 50%;
+  border: 4px dashed rgba(255,255,255,0.1);
+}
+
+@media (max-width: 768px) {
+  .telemetryOverlay {
+    bottom: 20px;
+    right: 20px;
+    transform: scale(0.8);
+  }
+}

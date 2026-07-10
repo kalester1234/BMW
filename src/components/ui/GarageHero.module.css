@@ -1,0 +1,150 @@
+.container {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  background: radial-gradient(circle at center, #222 0%, #000 100%);
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Video Game HUD Elements */
+.hudTopLeft {
+  position: absolute;
+  top: 100px;
+  left: var(--spacing-2xl);
+  display: flex;
+  flex-direction: column;
+}
+
+.hudTopRight {
+  position: absolute;
+  top: 100px;
+  right: var(--spacing-2xl);
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+}
+
+.hudTextSmall {
+  font-size: 0.75rem;
+  color: #00ffcc; /* Cyber/Technical cyan */
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.hudTextLarge {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* The Car */
+.carCenter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+  width: 70vw;
+  max-width: 1200px;
+  z-index: 5;
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,0.8));
+}
+
+.carCenter img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Radar Chart Area */
+.radarContainer {
+  position: absolute;
+  bottom: 100px;
+  left: var(--spacing-2xl);
+  width: 250px;
+  height: 250px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radarSvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.radarAxis {
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 1;
+}
+
+.radarGrid {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 1;
+}
+
+.radarFill {
+  fill: rgba(0, 255, 204, 0.3);
+  stroke: #00ffcc;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 10px rgba(0, 255, 204, 0.5));
+}
+
+.radarLabel {
+  font-size: 10px;
+  fill: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Arcade Buttons */
+.actionButtons {
+  position: absolute;
+  bottom: 100px;
+  right: var(--spacing-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 10;
+  text-align: right;
+}
+
+.arcadeBtn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+
+.arcadeBtn:hover {
+  color: #00ffcc;
+  transform: translateX(-5px);
+}
+
+.btnKey {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.8rem;
+}
+
+.arcadeBtn:hover .btnKey {
+  background: #00ffcc;
+  color: #000;
+  border-color: #00ffcc;
+}

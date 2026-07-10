@@ -1,0 +1,328 @@
+.main {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  color: var(--white);
+  padding: 0 var(--spacing-lg);
+}
+
+.heroBg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.6);
+}
+
+.heroContent {
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.heroTitle {
+  font-size: 3rem;
+  font-weight: 300;
+  margin-bottom: var(--spacing-sm);
+}
+
+.heroDesc {
+  font-size: 1rem;
+  max-width: 600px;
+  line-height: 1.5;
+}
+
+/* Main Content Layout */
+.dealerLayout {
+  display: flex;
+  height: calc(100vh - 80px); /* Approx minus navbar */
+  min-height: 600px;
+}
+
+/* Left Panel */
+.sidebar {
+  width: 450px;
+  background-color: var(--white);
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.searchSection {
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.searchInputWrapper {
+  position: relative;
+  margin-bottom: var(--spacing-md);
+}
+
+.searchInput {
+  width: 100%;
+  padding: 12px 40px 12px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: var(--text-main);
+}
+
+.searchIcon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--bmw-blue);
+}
+
+.quickFilters {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.filterBtn {
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  background-color: var(--light-bg);
+  color: var(--text-main);
+  border-radius: var(--radius-sm);
+}
+
+.dealerList {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.dealerCard {
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.dealerHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.dealerName {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.dealerDistance {
+  font-size: 0.75rem;
+  color: var(--bmw-blue);
+  font-weight: 600;
+}
+
+.dealerAddress {
+  font-size: 0.875rem;
+  color: var(--text-light);
+  line-height: 1.5;
+}
+
+.dealerContact {
+  display: flex;
+  gap: var(--spacing-lg);
+  font-size: 0.75rem;
+  color: var(--text-main);
+  margin-top: var(--spacing-sm);
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.testDriveBtn {
+  margin-top: var(--spacing-md);
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--text-main);
+  background: transparent;
+  color: var(--text-main);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.testDriveBtn:hover {
+  background-color: var(--text-main);
+  color: var(--white);
+}
+
+/* Map Area */
+.mapArea {
+  flex: 1;
+  background-color: #e5e3df; /* Map-like background */
+  background-image: radial-gradient(#d5d3cf 1px, transparent 1px);
+  background-size: 20px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.mapMarker {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  background-color: var(--text-main);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mapMarker::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background-color: var(--white);
+  border-radius: 50%;
+}
+
+.mapMarker.active {
+  background-color: var(--bmw-blue);
+  z-index: 10;
+}
+
+.mapOverlay {
+  position: absolute;
+  bottom: var(--spacing-lg);
+  left: var(--spacing-lg);
+  background-color: var(--white);
+  padding: var(--spacing-md) var(--spacing-lg);
+  display: flex;
+  gap: var(--spacing-2xl);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-radius: var(--radius-sm);
+}
+
+.overlayBlock {
+  display: flex;
+  flex-direction: column;
+}
+
+.overlayLabel {
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  color: var(--text-light);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.overlayValue {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.mapControls {
+  position: absolute;
+  bottom: var(--spacing-lg);
+  right: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mapControlBtn {
+  width: 40px;
+  height: 40px;
+  background-color: var(--white);
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 1.25rem;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.mapControlBtn:last-child {
+  border-bottom: none;
+}
+
+/* Beyond Showroom */
+.beyondSection {
+  padding: var(--spacing-2xl) var(--spacing-lg);
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.beyondTitle {
+  font-size: 2rem;
+  font-weight: 300;
+  margin-bottom: var(--spacing-xl);
+}
+
+.beyondGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-xl);
+}
+
+.serviceCard {
+  background-color: var(--light-bg);
+  padding: var(--spacing-2xl) var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: transform var(--transition-normal);
+}
+
+.serviceCard:hover {
+  transform: translateY(-4px);
+}
+
+.serviceIcon {
+  color: var(--bmw-blue);
+  margin-bottom: var(--spacing-lg);
+}
+
+.serviceCard h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+}
+
+.serviceCard p {
+  font-size: 0.875rem;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+  .dealerLayout {
+    flex-direction: column;
+    height: auto;
+  }
+  .sidebar {
+    width: 100%;
+    height: 500px;
+  }
+  .mapArea {
+    height: 400px;
+  }
+  .beyondGrid {
+    grid-template-columns: 1fr;
+  }
+}

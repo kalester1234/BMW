@@ -1,0 +1,397 @@
+.main {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  height: 60vh;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  color: var(--white);
+  padding: 0 var(--spacing-lg);
+}
+
+.heroBg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.6);
+}
+
+.heroContent {
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.heroText {
+  max-width: 600px;
+}
+
+.heroTitle {
+  font-size: 3.5rem;
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: var(--spacing-md);
+}
+
+.heroDesc {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: var(--spacing-lg);
+}
+
+.heroActions {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.heroCard {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text-main);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-sm);
+  width: 350px;
+}
+
+.heroCard h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-xs);
+}
+
+.heroCard p {
+  font-size: 0.875rem;
+  color: var(--text-light);
+  margin-bottom: var(--spacing-sm);
+}
+
+.heroCard span {
+  font-size: 1.125rem;
+  font-weight: 700;
+  display: block;
+  margin-bottom: var(--spacing-md);
+}
+
+.cardActions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.cardActions .btn-primary, .cardActions .btn-outline {
+  flex: 1;
+  padding: 0.5rem;
+  font-size: 0.75rem;
+}
+
+/* Tabs */
+.tabsContainer {
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--white);
+  position: sticky;
+  top: 80px;
+  z-index: 900;
+}
+
+.tabsList {
+  display: flex;
+  gap: var(--spacing-lg);
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabsList::-webkit-scrollbar {
+  display: none;
+}
+
+.tabBtn {
+  padding: var(--spacing-md) 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-light);
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+
+.tabBtn.active {
+  color: var(--bmw-blue);
+  border-bottom-color: var(--bmw-blue);
+}
+
+.tabBtn:hover {
+  color: var(--text-main);
+}
+
+/* Sections */
+.section {
+  padding: var(--spacing-2xl) 0;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--spacing-2xl) var(--spacing-lg);
+  width: 100%;
+}
+
+.sectionHeader {
+  margin-bottom: var(--spacing-xl);
+}
+
+.sectionLabel {
+  font-size: 0.75rem;
+  color: var(--bmw-blue);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.sectionTitle {
+  font-size: 2.5rem;
+  font-weight: 300;
+}
+
+/* Grid */
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-xl);
+}
+
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-xl);
+}
+
+.carCard {
+  display: flex;
+  flex-direction: column;
+}
+
+.carImg {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  background-color: var(--light-bg);
+  margin-bottom: var(--spacing-md);
+}
+
+.carHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--spacing-sm);
+}
+
+.carName {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.carPrice {
+  font-size: 0.875rem;
+  color: var(--bmw-blue);
+  font-weight: 600;
+}
+
+.carStarting {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-bottom: var(--spacing-md);
+  text-transform: uppercase;
+}
+
+.carButtons {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: auto;
+}
+
+.carButtons .btn {
+  flex: 1;
+  padding: 0.75rem 0;
+}
+
+/* Full Width Banner */
+.banner {
+  position: relative;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  text-align: center;
+}
+
+.bannerBg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.7);
+}
+
+.bannerContent h2 {
+  font-size: 3rem;
+  font-weight: 300;
+  margin-bottom: var(--spacing-sm);
+}
+
+/* M Series specific */
+.mSeriesBanner {
+  background-color: #121212;
+  color: var(--white);
+  padding: var(--spacing-2xl) 0;
+  position: relative;
+}
+
+.mBg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.mContent {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+.mHeroText {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.mHeroText h2 {
+  font-size: 4rem;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.mStats {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-2xl);
+  margin-top: var(--spacing-lg);
+}
+
+.mStat {
+  text-align: center;
+}
+
+.mStatValue {
+  font-size: 2.5rem;
+  font-weight: 300;
+}
+
+.mStatLabel {
+  font-size: 0.75rem;
+  color: #a0a0a0;
+  text-transform: uppercase;
+}
+
+.mDetail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-2xl);
+  align-items: center;
+  margin-top: var(--spacing-2xl);
+}
+
+/* Electric specific */
+.electricGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: var(--spacing-md);
+  height: 600px;
+}
+
+.elCard {
+  position: relative;
+  background-color: var(--bmw-blue);
+  color: var(--white);
+  overflow: hidden;
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.elCard img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.elCardContent {
+  position: relative;
+  z-index: 1;
+}
+
+.elCard.large {
+  grid-row: span 2;
+}
+
+@media (max-width: 1024px) {
+  .grid3, .grid4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .electricGrid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    height: auto;
+  }
+  .elCard.large {
+    height: 400px;
+  }
+  .elCard {
+    height: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroContent {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-lg);
+  }
+  .heroCard {
+    width: 100%;
+  }
+  .grid3, .grid4 {
+    grid-template-columns: 1fr;
+  }
+  .mDetail {
+    grid-template-columns: 1fr;
+  }
+  .mHeroText h2 {
+    font-size: 2.5rem;
+  }
+}

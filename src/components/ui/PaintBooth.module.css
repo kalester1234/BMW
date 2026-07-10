@@ -1,0 +1,89 @@
+.container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(ellipse at center, #1a1a1a 0%, #000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-top: 2px solid #333;
+}
+
+.carStage {
+  position: relative;
+  width: 70vw;
+  max-width: 1200px;
+  z-index: 5;
+}
+
+.carBase {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: contrast(1.1) brightness(0.8); 
+}
+
+.colorLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: url('/bmw-car.png');
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-image: url('/bmw-car.png');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mix-blend-mode: overlay; 
+  transition: background-color 0.3s ease-out;
+}
+
+.uiPanel {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  z-index: 10;
+  background: rgba(0,0,0,0.6);
+  padding: 24px 48px;
+  border-radius: 12px;
+  border: 1px solid #444;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.panelTitle {
+  color: #fff;
+  font-family: monospace;
+  letter-spacing: 0.15em;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+}
+
+.swatchContainer {
+  display: flex;
+  gap: 20px;
+}
+
+.swatch {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3px solid #555;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* bouncy snap */
+}
+
+.swatch:hover, .swatch.active {
+  transform: scale(1.2);
+  border-color: #fff;
+  box-shadow: 0 0 20px rgba(255,255,255,0.4);
+}
