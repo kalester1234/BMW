@@ -1,42 +1,59 @@
 .container {
   position: relative;
-  height: 100vh;
+  min-height: 100vh;
   width: 100vw;
-  background: radial-gradient(circle at center, #222 0%, #000 100%);
+  background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
   color: #fff;
   overflow: hidden;
+  border-top: 2px solid #333;
 }
 
 /* Video Game HUD Elements */
-.hudTopLeft {
+.hudTopLeft, .hudTopRight {
   position: absolute;
-  top: 100px;
-  left: var(--spacing-2xl);
+  top: 40px;
   display: flex;
   flex-direction: column;
+  z-index: 10;
+}
+
+.hudTopLeft {
+  left: 40px;
 }
 
 .hudTopRight {
-  position: absolute;
-  top: 100px;
-  right: var(--spacing-2xl);
-  text-align: right;
-  display: flex;
-  flex-direction: column;
+  right: 40px;
+  align-items: flex-end;
 }
 
 .hudTextSmall {
   font-size: 0.75rem;
-  color: #00ffcc; /* Cyber/Technical cyan */
+  font-weight: 600;
+  color: #00ffcc;
   letter-spacing: 0.2em;
-  text-transform: uppercase;
   margin-bottom: 4px;
 }
 
 .hudTextLarge {
   font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+/* Specs Panel Grid */
+.specsPanel {
+  position: absolute;
+  top: 50%;
+  right: 10%;
+  width: 40vw;
+  max-width: 600px;
+  z-index: 20;
+}
+
+.specsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
 }
 
 /* The Car */
@@ -44,24 +61,39 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -40%);
   width: 70vw;
   max-width: 1200px;
   z-index: 5;
   filter: drop-shadow(0 20px 30px rgba(0,0,0,0.8));
 }
 
-.carCenter img {
+.carImage {
   width: 100%;
   height: auto;
   display: block;
+  position: relative;
+  z-index: 2;
+}
+
+/* Headlights Glow */
+.headlights {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120%;
+  height: 50%;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.8) 0%, rgba(0, 255, 204, 0.2) 40%, transparent 70%);
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: screen;
 }
 
 /* Radar Chart Area */
 .radarContainer {
   position: absolute;
   bottom: 100px;
-  left: var(--spacing-2xl);
+  left: 60px;
   width: 250px;
   height: 250px;
   z-index: 10;
@@ -147,4 +179,42 @@
   background: #00ffcc;
   color: #000;
   border-color: #00ffcc;
+}
+
+/* Specs Panel Items */
+.specItem {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 32px;
+  backdrop-filter: blur(10px);
+}
+
+.specLabel {
+  display: block;
+  font-size: 0.85rem;
+  color: #00ffcc;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.specValue {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.specDesc {
+  font-size: 0.95rem;
+  color: #aaa;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .specsGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
 }

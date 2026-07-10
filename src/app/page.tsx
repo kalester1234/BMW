@@ -1,7 +1,8 @@
 "use client";
 
 import React from 'react';
-import Navbar from '@/components/layout/Navbar';
+import SimpleHeader from '@/components/layout/SimpleHeader';
+import SplitHero from '@/components/ui/SplitHero';
 import GarageHero from '@/components/ui/GarageHero';
 import PaintBooth from '@/components/ui/PaintBooth';
 import TelemetryHUD from '@/components/ui/TelemetryHUD';
@@ -10,15 +11,17 @@ import styles from './page.module.css';
 export default function Home() {
   return (
     <main className={styles.main}>
-      <Navbar activePath="/" />
+      
+      {/* Simple Branding Header */}
+      <SimpleHeader />
 
-      {/* Global Telemetry HUD (Speedometer) */}
-      <TelemetryHUD />
+      {/* 1. Cinematic Split Hero Entrance */}
+      <SplitHero />
 
-      {/* 1. Gran Turismo Garage Simulator Hero */}
+      {/* 2. Gran Turismo Garage Stats Simulator */}
       <GarageHero />
 
-      {/* 2. Interactive Paint Booth */}
+      {/* 3. Interactive Paint Booth */}
       <PaintBooth />
 
     </main>

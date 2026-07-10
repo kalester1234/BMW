@@ -1,27 +1,71 @@
 .container {
+  min-height: 300vh;
   position: relative;
-  width: 100vw;
-  height: 100vh;
-  background: radial-gradient(ellipse at center, #1a1a1a 0%, #000 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-top: 2px solid #333;
+  background-color: #000;
 }
 
 .carStage {
+  position: sticky;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+.carWrapper {
   position: relative;
-  width: 70vw;
-  max-width: 1200px;
+  width: 60vw;
+  max-width: 1000px;
   z-index: 5;
+  display: flex;
+  justify-content: center;
 }
 
 .carBase {
   width: 100%;
   height: auto;
   display: block;
+  mix-blend-mode: screen;
   filter: contrast(1.1) brightness(0.8); 
+  position: relative;
+  z-index: 2;
+}
+
+/* Exhaust Flames */
+.exhaustLeft, .exhaustRight {
+  position: absolute;
+  bottom: 12%;
+  width: 30%;
+  height: 20%;
+  background: radial-gradient(ellipse at center, rgba(100, 200, 255, 0.9) 0%, rgba(0, 100, 255, 0.4) 40%, transparent 70%);
+  mix-blend-mode: screen;
+  z-index: 1;
+  filter: blur(8px);
+}
+
+.exhaustLeft { left: 15%; }
+.exhaustRight { right: 15%; }
+
+/* Warp Speed Grid */
+.gridFloor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50vh;
+  background-image: 
+    linear-gradient(to right, rgba(0, 255, 204, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 204, 0.2) 1px, transparent 1px);
+  background-size: 50px 50px;
+  transform: rotateX(60deg) scale(2);
+  transform-origin: top center;
+  z-index: 1;
+  opacity: 0; /* Animated via framer motion */
 }
 
 .colorLayer {
@@ -30,11 +74,11 @@
   left: 0;
   width: 100%;
   height: 100%;
-  -webkit-mask-image: url('/bmw-car.png');
+  -webkit-mask-image: url('/bmw-back.png');
   -webkit-mask-size: contain;
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
-  mask-image: url('/bmw-car.png');
+  mask-image: url('/bmw-back.png');
   mask-size: contain;
   mask-repeat: no-repeat;
   mask-position: center;

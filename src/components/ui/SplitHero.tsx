@@ -53,7 +53,7 @@ export default function SplitHero() {
         {/* The Animated Car */}
         <motion.div 
           className={styles.carLayer}
-          style={{ x: carX, scale: carScale }}
+          style={{ x: carX, y: '-50%', scale: carScale }}
         >
           <motion.img 
             src="/bmw-car.png" 
@@ -61,7 +61,7 @@ export default function SplitHero() {
             style={{ 
               width: '100%', 
               height: 'auto', 
-              dropShadow: '0 20px 30px rgba(0,0,0,0.3)'
+              filter: 'drop-shadow(0 20px 30px rgba(0,0,0,0.3))'
             }}
           />
         </motion.div>
