@@ -5,6 +5,7 @@ import SimpleHeader from '@/components/layout/SimpleHeader';
 import SplitHero from '@/components/ui/SplitHero';
 import GarageHero from '@/components/ui/GarageHero';
 import PaintBooth from '@/components/ui/PaintBooth';
+import Leaderboard from '@/components/ui/Leaderboard';
 import TelemetryHUD from '@/components/ui/TelemetryHUD';
 import styles from './page.module.css';
 
@@ -23,6 +24,9 @@ export default function Home() {
 
       {/* 3. Interactive Paint Booth */}
       <PaintBooth />
+
+      {/* 4. Global Leaderboard */}
+      <Leaderboard />
 
     </main>
   );

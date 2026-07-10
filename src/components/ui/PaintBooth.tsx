@@ -55,6 +55,26 @@ export default function PaintBooth() {
 
           <img src="/bmw-back.png" alt="BMW M4 Rear" className={styles.carBase} />
         </motion.div>
+
+        {/* Trace Path (Light Trails) */}
+        <svg 
+          className={styles.traceSvg}
+          viewBox="0 0 1000 1000"
+          preserveAspectRatio="none"
+        >
+          {/* Left Trail */}
+          <motion.path 
+            d="M 350,550 L 100,1000"
+            className={styles.traceLine}
+            style={{ pathLength: smoothProgress, opacity: smoothProgress }}
+          />
+          {/* Right Trail */}
+          <motion.path 
+            d="M 650,550 L 900,1000"
+            className={styles.traceLine}
+            style={{ pathLength: smoothProgress, opacity: smoothProgress }}
+          />
+        </svg>
         
         {/* Local Speedometer synchronized with THIS section's scroll */}
         <TelemetryHUD progress={smoothProgress} />
