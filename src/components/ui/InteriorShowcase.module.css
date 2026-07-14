@@ -1,0 +1,70 @@
+.container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.featureSection {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+}
+
+.parallaxBg {
+  position: absolute;
+  top: -20%;
+  right: 0;
+  left: auto;
+  width: 55%;
+  height: 140%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.imageWrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.interiorImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(to right, transparent, black 20%);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 20%);
+}
+
+.content {
+  position: relative;
+  z-index: 10;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+.textContent {
+  max-width: 600px;
+}
+
+.index {
+  display: block;
+  font-size: 1.5rem;
+  color: var(--bmw-blue);
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+  letter-spacing: 0.1em;
+}
+
+.description {
+  margin-top: var(--spacing-md);
+  color: var(--text-light);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}

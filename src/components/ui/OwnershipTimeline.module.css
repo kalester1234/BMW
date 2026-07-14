@@ -1,0 +1,122 @@
+.section {
+  width: 100%;
+  padding: var(--spacing-2xl) 0;
+  background: var(--light-bg);
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.timelineWrapper {
+  position: relative;
+  padding-top: var(--spacing-xl);
+}
+
+.progressTrack {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--border-color);
+  z-index: 1;
+}
+
+.progressBar {
+  height: 100%;
+  background: var(--bmw-blue);
+  transform-origin: left;
+}
+
+.steps {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+.step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.node {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--spacing-md);
+  transition: all 0.3s ease;
+  background: var(--light-bg);
+}
+
+.nodeInner {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bmw-blue);
+}
+
+.stepContent {
+  padding: 0 var(--spacing-sm);
+}
+
+.stepContent h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-xs);
+}
+
+.stepContent p {
+  font-size: 0.875rem;
+  color: var(--text-light);
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .steps {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-lg);
+  }
+  
+  .progressTrack {
+    top: 0;
+    left: 14px;
+    width: 2px;
+    height: 100%;
+  }
+
+  .progressBar {
+    transform-origin: top;
+    width: 100%;
+    height: 100%;
+  }
+
+  .step {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .node {
+    margin-bottom: 0;
+    margin-right: var(--spacing-md);
+    flex-shrink: 0;
+  }
+}

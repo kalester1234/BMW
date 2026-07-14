@@ -1,0 +1,183 @@
+.section {
+  width: 100%;
+  padding: var(--spacing-2xl) 0;
+  background: var(--white);
+  color: var(--text-main);
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+.header {
+  margin-bottom: var(--spacing-xl);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-2xl);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.accordionList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.accordionItem {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: var(--spacing-sm);
+}
+
+.accordionHeader {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-md) 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-main);
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.accordionHeader:hover {
+  color: var(--bmw-blue);
+}
+
+.icon {
+  margin-right: var(--spacing-md);
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+
+.active .icon {
+  color: var(--bmw-blue);
+}
+
+.indicator {
+  margin-left: auto;
+  width: 12px;
+  height: 2px;
+  background: var(--text-main);
+  position: relative;
+}
+
+.indicator::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 12px;
+  background: var(--text-main);
+  top: -5px;
+  left: 5px;
+  transition: transform 0.3s ease;
+}
+
+.active .indicator::after {
+  transform: rotate(90deg) scale(0);
+}
+
+.accordionContent {
+  overflow: hidden;
+}
+
+.accordionContent p {
+  padding: 0 0 var(--spacing-md) calc(24px + var(--spacing-md));
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+.illustrationArea {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--light-bg);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.illustrationCard {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imageContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.techImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.imageOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlayIcon {
+  position: relative;
+  z-index: 2;
+  opacity: 0.9;
+}
+
+.pulseRings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid var(--bmw-blue);
+  opacity: 0;
+  animation: techPulse 3s infinite linear;
+}
+
+@keyframes techPulse {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+  50% { opacity: 0.5; }
+  100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+}

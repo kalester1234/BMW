@@ -11,6 +11,14 @@
   pointer-events: none; /* Allows scrolling if placed over hero */
 }
 
+.logoArea {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  pointer-events: auto; /* Re-enable clicks */
+  text-decoration: none;
+}
+
 .logo {
   display: flex;
   align-items: center;
@@ -23,8 +31,34 @@
   flex-direction: column;
 }
 
+.nav {
+  margin-left: auto;
+  pointer-events: auto;
+}
+
+.navLink {
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #111;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  padding: 8px 16px;
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  background: rgba(255,255,255,0.5);
+  backdrop-filter: blur(4px);
+}
+
+.navLink:hover {
+  background: #111;
+  color: #fff;
+}
+
 .brandName {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-outfit), sans-serif;
   font-size: 1.25rem;
   font-weight: 800;
   color: #111; /* Dark text for visibility on light background */
@@ -34,7 +68,7 @@
 }
 
 .modelName {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-outfit), sans-serif;
   font-size: 0.85rem;
   font-weight: 600;
   color: #444; /* Dark gray for visibility */

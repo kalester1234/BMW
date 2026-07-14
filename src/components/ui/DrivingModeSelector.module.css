@@ -1,0 +1,124 @@
+.section {
+  position: relative;
+  width: 100%;
+  padding: var(--spacing-2xl) 0;
+  background: var(--dark-bg);
+  color: var(--white);
+  overflow: hidden;
+}
+
+.ambientGlow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100vw;
+  height: 500px;
+  filter: blur(150px);
+  opacity: 0.15;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+  position: relative;
+  z-index: 10;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.selectorWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xl);
+}
+
+.buttons {
+  display: flex;
+  background: rgba(255,255,255,0.05);
+  padding: var(--spacing-xs);
+  border-radius: 40px;
+  backdrop-filter: blur(10px);
+}
+
+.modeBtn {
+  position: relative;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-light);
+  transition: color 0.3s ease;
+  z-index: 2;
+}
+
+.modeBtn.active {
+  color: var(--white);
+}
+
+.activeIndicator {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 30px;
+  z-index: -1;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.visualizer {
+  width: 100%;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255,255,255,0.05);
+  background: radial-gradient(circle at center, rgba(0,0,0,0.5) 0%, transparent 100%);
+}
+
+.modeGraphic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.abstractShape {
+  width: 150px;
+  height: 150px;
+  border: 2px solid;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--spacing-lg);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.innerCore {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  filter: blur(5px);
+}
+
+.modeText h3 {
+  font-size: 2rem;
+  font-weight: 300;
+  margin-bottom: var(--spacing-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.modeText p {
+  color: var(--text-light);
+}

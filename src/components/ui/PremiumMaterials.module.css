@@ -1,0 +1,72 @@
+.section {
+  width: 100%;
+  padding: var(--spacing-2xl) 0;
+  background: var(--light-bg);
+  perspective: 1000px;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+  perspective: 1500px;
+}
+
+.cardWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/4;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.cardContent {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--spacing-md);
+}
+
+.glare {
+  position: absolute;
+  top: -50%; left: -50%; width: 200%; height: 200%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cardInfo {
+  position: relative;
+  z-index: 2;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  color: white;
+}
+
+.materialName {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.materialDesc {
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.7);
+}

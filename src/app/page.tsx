@@ -6,8 +6,6 @@ import SplitHero from '@/components/ui/SplitHero';
 import GarageHero from '@/components/ui/GarageHero';
 import PaintBooth from '@/components/ui/PaintBooth';
 import Testimonials from '@/components/ui/Testimonials';
-import Leaderboard from '@/components/ui/Leaderboard';
-import TelemetryHUD from '@/components/ui/TelemetryHUD';
 import styles from './page.module.css';
 
 export default function Home() {
@@ -28,9 +26,6 @@ export default function Home() {
 
       {/* 4. Critics / Testimonials */}
       <Testimonials />
-
-      {/* 5. Global Leaderboard (Minigame at the end) */}
-      <Leaderboard />
 
     </main>
   );
